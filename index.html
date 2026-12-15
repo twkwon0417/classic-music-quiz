@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>클래식 음악여행 · 기말고사 퀴즈</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f4ee;
+  --paper: #fffefb;
+  --ink: #222934;
+  --muted: #565e61;
+  --line: #deddd5;
+  --accent: #1c5846;
+  --accent-soft: #e8f2eb;
+  --accent-line: #bcd5c5;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 2rem, 63rem); margin-inline: auto; }
+.masthead { padding: 2.6rem 0 1.4rem; }
+.eyebrow { color: var(--accent); font-weight: 800; margin: 0 0 .25rem; }
+h1, h2, h3, h4 { line-height: 1.4; }
+h1 { font-size: clamp(2rem, 6.2vw, 3.25rem); letter-spacing: -.06em; margin: 0; }
+.masthead p:last-child { margin: .65rem 0 0; color: var(--muted); }
+.layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.4rem; align-items: start; padding-bottom: 3rem; }
+.toc { position: sticky; top: 1rem; background: var(--paper); border: 1px solid var(--line); padding: .7rem; border-radius: 1rem; }
+.toc a { display: block; padding: .6rem .65rem; border-radius: .55rem; text-decoration: none; }
+.toc .primary-link { background: var(--accent); color: #fff; }
+.toc .primary-link, .toc .secondary-link { font-weight: 800; }
+.toc details { padding: .15rem .65rem 0; }
+.toc summary { min-height: 2.75rem; padding-block: .48rem; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.toc ol { margin: 0 0 .3rem; padding-inline-start: 1.15rem; font-size: .875rem; }
+.toc li a { padding: .43rem .25rem; }
+h2 { margin: .25rem 0 .8rem; letter-spacing: -.025em; font-size: clamp(1.35rem, 4vw, 1.7rem); }
+h2 small, h3 span { margin-inline-start: .35rem; color: var(--accent); font-weight: 750; font-size: .82rem; }
+.block { margin-bottom: 1.55rem; }
+.unit + .unit { margin-top: 2rem; }
+h3 { margin: 0 0 .55rem; font-size: 1.02rem; }
+.group-label { margin: 1rem 0 .55rem; color: var(--muted); font-size: .9rem; font-weight: 750; }
+.question { margin-bottom: .65rem; border: 1px solid var(--line); border-radius: .95rem; padding: .85rem 1rem; background: var(--paper); }
+.question h4 { display: flex; align-items: baseline; gap: .6rem; margin: 0 0 .7rem; font-size: 1rem; }
+.number { flex: 0 0 auto; min-width: 1.65rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.reveal summary {
+  display: flex; justify-content: space-between; align-items: center; gap: .65rem;
+  min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid var(--accent-line); border-radius: .65rem;
+  list-style: none; background: var(--accent-soft); color: var(--accent); font-weight: 800; cursor: pointer;
+}
+.reveal summary::-webkit-details-marker { display: none; }
+.chevron { width: .5rem; height: .5rem; margin-inline-end: .16rem; margin-top: -.2rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.reveal[open] .chevron { transform: rotate(225deg); margin-top: .22rem; }
+.hide, .reveal[open] .show { display: none; }
+.reveal[open] .hide { display: inline; }
+.answer { margin: .65rem .15rem .05rem; }
+.back { display: inline-block; padding: .5rem 0; font-weight: 700; }
+@media (hover: hover) {
+  .toc a:hover, .reveal summary:hover { text-decoration: underline; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 1.35rem); }
+  .masthead { padding: 1.45rem 0 .9rem; }
+  .masthead p:last-child { font-size: .9rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+  .toc { position: static; padding: .55rem; }
+  .toc .primary-link, .toc .secondary-link { display: inline-block; }
+  .question { padding: .75rem .8rem; }
+}
+</style>
+</head>
+<body>
+<header class="masthead wrap" id="top">
+  <p class="eyebrow">기말고사 퀴즈</p>
+  <h1>클래식 음악여행</h1>
+  <p>문제를 먼저 풀어 보고, 버튼을 눌러 답을 확인하세요.</p>
+</header>
+<div class="wrap layout">
+  <nav class="toc" aria-label="문제 목차">
+    <a class="primary-link" href="#past">기출문제 45</a>
+    <a class="secondary-link" href="#review">핵심·예상 62</a>
+    <details>
+      <summary>복습 단원 보기</summary>
+      <ol><li><a href="#review-1">시험정보 분석 및 공부 전략</a></li><li><a href="#review-2">음악 기초 이론</a></li><li><a href="#review-3">음악사 시대 구분 및 대표 작곡가</a></li><li><a href="#review-4">서술형 단골 6대 주제</a></li><li><a href="#review-5">시대별 필수 단답·빈칸</a></li><li><a href="#review-6">인물–직업(전공) 매칭</a></li><li><a href="#review-7">추가 출제 예상 포인트</a></li></ol>
+    </details>
+  </nav>
+  <main>
+    <section class="unit" id="past" aria-labelledby="past-title">
+      <h2 id="past-title">기출문제 <small>45문제 · 듣기 제외</small></h2>
+      <section class="block" id="past-1"><h3>2024년 1학기 기말고사 <span>18문제</span></h3>
+    <article class="question" id="q-1">
+      <h4><span class="number">1</span><span>장조와 단조의 차이점을 기술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">장조는 활기차고 밝은 느낌(장음계: 3–4음, 7–8음 반음), 단조는 쓸쓸하고 우울한 느낌(자연단음계: 2–3음, 5–6음 반음).</p>
+      </details>
+    </article>
+    <article class="question" id="q-2">
+      <h4><span class="number">2</span><span>악곡 전체의 빠르기를 나타내는 말(Grave, Andante, Moderato, Allegro, Presto)을 느린 순서부터 빠른 순서로 나열하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Grave → Andante → Moderato → Allegro → Presto</p>
+      </details>
+    </article>
+    <article class="question" id="q-3">
+      <h4><span class="number">3</span><span>인물 직업 맞추기: 사라장 / 이동규 / 키신 / 카라얀</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">사라장(바이올리니스트), 이동규(성악가·카운터테너), 키신(피아니스트), 카라얀(지휘자)</p>
+      </details>
+    </article>
+    <article class="question" id="q-4">
+      <h4><span class="number">4</span><span>바로크, 고전, 낭만, 현대 시대의 대표 작곡가를 한 명씩 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">바로크(바흐·헨델), 고전(베토벤·모차르트·하이든), 낭만(슈베르트·쇼팽), 현대(쇤베르크·슈톡하우젠·존 케이지)</p>
+      </details>
+    </article>
+    <article class="question" id="q-5">
+      <h4><span class="number">5</span><span>로마 최후의 저술가이자 철학자는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">보에티우스 (Boethius)</p>
+      </details>
+    </article>
+    <article class="question" id="q-6">
+      <h4><span class="number">6</span><span>수도원에서 매일 일정한 시간에 거행되는 의식은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="6번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">성무일도 (하루 총 8번)</p>
+      </details>
+    </article>
+    <article class="question" id="q-7">
+      <h4><span class="number">7</span><span>(서술형) 오르가눔에 대해 기술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="7번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">9~13세기 초기 다성음악. 그레고리오 성가 가락에 하나 이상의 대선율(대성부)을 덧붙인 다성 악곡으로, 평행 (병행) → 자유 → 다음적(멜리스마·장식적) 오르가눔으로 발전.</p>
+      </details>
+    </article>
+    <article class="question" id="q-8">
+      <h4><span class="number">8</span><span>손을 댄다는 뜻의 이탈리아어 ( ), ( )의 뜻을 가진 ( )</span></h4>
+      <details class="reveal">
+        <summary aria-label="8번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">토카타(Toccata) / 도망치다 / 푸가(Fuga)</p>
+      </details>
+    </article>
+    <article class="question" id="q-9">
+      <h4><span class="number">9</span><span>(서술형) 오페라와 오라토리오의 차이점을 구성요소 측면에서 간단히 기술하고 각각 대표작 1가지씩 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="9번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">오페라는 무대·연기·연출·발레·무대미술을 갖춘 종합무대예술(예: 〈피가로의 결혼〉, 〈라 트라비아타〉). 오라토리오는 무대·연기 없이 성서 대본 기반 레치타티보·아리아·합창·관현악 반주의 종교 성악곡(예: 헨델 〈메시아〉, 하이든 〈천지창조〉).</p>
+      </details>
+    </article>
+    <article class="question" id="q-10">
+      <h4><span class="number">10</span><span>(서술형) 시퀀스(Sequens)에 대해 연주된 시대, 진행 특징, 대표작 등을 서술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="10번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">동형진행으로, 최초의 음형이 음정 관계를 그대로 유지하면서 다른 음높이로 반복되는 진행. 바로크 시대(바흐· 비발디 등)에 많이 사용. 대표곡 제목은 제공된 기출 답안에 적혀 있지 않다.</p>
+      </details>
+    </article>
+    <article class="question" id="q-11">
+      <h4><span class="number">11</span><span>인성의 구분: 여성 가장 높은( ), 중간( ), 낮은( ) / 남성 가장 높은( ), 중간( ), 낮은( )</span></h4>
+      <details class="reveal">
+        <summary aria-label="11번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">여성: 소프라노, 메조 소프라노, 알토 / 남성: 테너, 바리톤, 베이스</p>
+      </details>
+    </article>
+    <article class="question" id="q-12">
+      <h4><span class="number">12</span><span>(서술형) 소나타와 소나타 형식에 대해 서술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="12번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">소나타는 Sonare(울리다)에서 유래한 3~4악장의 기악곡. 소나타 형식은 고전시대 이후 유행한 양식으로 제시부– 전개부–재현부의 3부분으로 구성.</p>
+      </details>
+    </article>
+    <article class="question" id="q-13">
+      <h4><span class="number">13</span><span>베토벤의 교향곡 부제: 3번 ( ), 5번 ( ), 9번 ( )</span></h4>
+      <details class="reveal">
+        <summary aria-label="13번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">3번 영웅(Eroica), 5번 운명, 9번 합창(Choral)</p>
+      </details>
+    </article>
+    <article class="question" id="q-14">
+      <h4><span class="number">14</span><span>오페라는 라틴어 ( )에서 유래했다. 강의 정리본에서 이 문항의 답으로 제시한 초기 오페라는 ( )이다.</span></h4>
+      <details class="reveal">
+        <summary aria-label="14번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Opus / 몬테베르디의 〈오르페오〉(1607)</p>
+      </details>
+    </article>
+    <article class="question" id="q-15">
+      <h4><span class="number">15</span><span>모차르트의 3대 오페라를 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="15번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">〈피가로의 결혼〉, 〈돈 조반니〉, 〈마술피리〉</p>
+      </details>
+    </article>
+    <article class="question" id="q-16">
+      <h4><span class="number">16</span><span>가곡의 종류 3가지를 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="16번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">유절가곡, 통절가곡, 연가곡</p>
+      </details>
+    </article>
+    <article class="question" id="q-17">
+      <h4><span class="number">17</span><span>러시아 5인조: 퀴, 보로딘, 발라키레프, ( ), ( )</span></h4>
+      <details class="reveal">
+        <summary aria-label="17번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">림스키코르사코프, 무소르그스키</p>
+      </details>
+    </article>
+    <article class="question" id="q-18">
+      <h4><span class="number">18</span><span>동베를린간첩단사건에 휘말렸던 작곡가는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="18번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">윤이상 (1917~1995)</p>
+      </details>
+    </article></section><section class="block" id="past-2"><h3>2022~2023년 기말고사와 기출 퀴즈 <span>16문제</span></h3>
+    <article class="question" id="q-19">
+      <h4><span class="number">19</span><span>(22-1, 23-2) 중세~현대 시대 순서대로 나열하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="19번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">중세 → 르네상스 → 바로크 → 고전 → 낭만 → 현대</p>
+      </details>
+    </article>
+    <article class="question" id="q-20">
+      <h4><span class="number">20</span><span>(22-1, 23-2) 음악의 5요소를 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="20번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">소리, 박자(리듬), 가락(멜로디), 화성(화음), 작곡가·연주가의 생각</p>
+      </details>
+    </article>
+    <article class="question" id="q-21">
+      <h4><span class="number">21</span><span>(22-1, 23-2) 음의 3요소는 음의 고저, 음의 세기, 음색이다. 음색은 무엇의 차이로 생기는가?</span></h4>
+      <details class="reveal">
+        <summary aria-label="21번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">음을 만드는 구성 요소(진동체·발음체·진동 방법)의 차이 (배음)</p>
+      </details>
+    </article>
+    <article class="question" id="q-22">
+      <h4><span class="number">22</span><span>(22-1, 23-2) 작품번호 약자에 해당하는 작곡가: BWV, HWV, Hob, K(KV), D</span></h4>
+      <details class="reveal">
+        <summary aria-label="22번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">BWV(바흐), HWV(헨델), Hob(하이든), K/KV(모차르트), D(슈베르트)</p>
+      </details>
+    </article>
+    <article class="question" id="q-23">
+      <h4><span class="number">23</span><span>(22-1, 23-2) 인물–직업 매치: 이안 보스트리지 / 장한나 / 랑랑 / 토마스 크바스토프</span></h4>
+      <details class="reveal">
+        <summary aria-label="23번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">이안 보스트리지(테너), 장한나(첼리스트), 랑랑(피아니스트), 토마스 크바스토프(바리톤)</p>
+      </details>
+    </article>
+    <article class="question" id="q-24">
+      <h4><span class="number">24</span><span>(22-1, 23-2) 점점 느리게를 뜻하는 말 두 가지와 점점 빠르게를 뜻하는 말 한 가지를 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="24번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">점점 느리게: 리타르단도(rit., 종지 시), 랄렌탄도(rall., 진행 중) / 점점 빠르게: 아첼레란도(accel.)</p>
+      </details>
+    </article>
+    <article class="question" id="q-25">
+      <h4><span class="number">25</span><span>(22-1, 23-2) 음악이 인간의 성격에 강한 영향을 준다는 믿음을 무엇이라 하는가?</span></h4>
+      <details class="reveal">
+        <summary aria-label="25번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">에토스론 (ethos)</p>
+      </details>
+    </article>
+    <article class="question" id="q-26">
+      <h4><span class="number">26</span><span>(22-1, 23-2 서술형) 그레고리안 찬트(그레고리오 성가)의 특징을 서술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="26번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">6세기 교황 그레고리우스 제정, 1000년 이상 교회 공식 전례음악. 가사전달 중시 기능음악, 오르간 외 악기 금지, 무반주 단선음악(monophony), 라틴어 가사 사용.</p>
+      </details>
+    </article>
+    <article class="question" id="q-27">
+      <h4><span class="number">27</span><span>(22-1, 23-2) 빈칸 채우기: 가사가 변하지 않는 ( )과 예시(퀴리에, 글로리아 등) / 절기에 따라 변하는 ( )과 예시</span></h4>
+      <details class="reveal">
+        <summary aria-label="27번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">미사통상문(퀴리에, 글로리아, 크레도, 상투스, 아뉴스데이) / 미사고유문(입당송, 층계송, 알렐루야, 봉헌송, 영성체송)</p>
+      </details>
+    </article>
+    <article class="question" id="q-28">
+      <h4><span class="number">28</span><span>(22-1, 23-2) 통주저음 빈칸: ( )시대에 유행한 건반악기 반주기법으로 ( )만 표기되어 있고 그 밑의 ( ) 지시에 따라 임의로 연주한다.</span></h4>
+      <details class="reveal">
+        <summary aria-label="28번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">바로크 / 저음 음표 / 숫자</p>
+      </details>
+    </article>
+    <article class="question" id="q-29">
+      <h4><span class="number">29</span><span>(22-1, 23-2 서술형) 카덴짜(Cadenza)란 무엇인가?</span></h4>
+      <details class="reveal">
+        <summary aria-label="29번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">이탈리아어로 &#x27;종지&#x27;. 협주곡 악장 끝 무렵 독주악기의 기교적인 무반주 연주 부분(오페라 아리아 끝 즉흥연주에서 유래, 기교·상상력 과시).</p>
+      </details>
+    </article>
+    <article class="question" id="q-30">
+      <h4><span class="number">30</span><span>(23-2) 독립음악가, 마지막 궁정음악가, 자유음악가에 해당하는 고전시대 작곡가는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="30번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">독립음악가(모차르트), 마지막 궁정음악가(하이든), 자유음악가(베토벤)</p>
+      </details>
+    </article>
+    <article class="question" id="q-31">
+      <h4><span class="number">31</span><span>(22-1) 오스트리아 출신, &#x27;가곡의 왕&#x27;, 31세 장티푸스로 사망한 작곡가는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="31번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">슈베르트</p>
+      </details>
+    </article>
+    <article class="question" id="q-32">
+      <h4><span class="number">32</span><span>(22-1, 23-2) 러시아 5인조 중 ( )는 절친 하르트만의 유작 전시회에서 영감을 얻어 ( )을 작곡했는데, 10개 작품에 ( )를 넣어 작곡했다.</span></h4>
+      <details class="reveal">
+        <summary aria-label="32번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">무소르그스키 / 〈전람회의 그림〉 / 프롬나드(Promenade, 산책)</p>
+      </details>
+    </article>
+    <article class="question" id="q-33">
+      <h4><span class="number">33</span><span>(22-1) 무조음악·12음기법으로 유명한 작곡가는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="33번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">아놀드 쇤베르크</p>
+      </details>
+    </article>
+    <article class="question" id="q-34">
+      <h4><span class="number">34</span><span>(22-1) 1901년 한국에 입국해 군악대를 창설하고 홍난파·현제명·안익태 등에 영향을 끼친 독일 태생 작곡가는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="34번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">프란츠 에케르트 (1902년 대한제국애국가 작곡)</p>
+      </details>
+    </article></section><section class="block" id="past-3"><h3>2024~2026년 후기 추가 기출 <span>11문제</span></h3>
+    <article class="question" id="q-35">
+      <h4><span class="number">35</span><span>(26-1) 슈베르트 〈마왕〉에서 아들, 아버지, 해설자 외 출연하는 사람은? (및 〈마왕〉 상세 내용)</span></h4>
+      <details class="reveal">
+        <summary aria-label="35번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">마왕 (18세 괴테 시에 작곡, 밤에 열병 앓는 아들을 안고 말을 달리다 집에 도착했을 때 아들이 죽어 있는 비극).</p>
+      </details>
+    </article>
+    <article class="question" id="q-36">
+      <h4><span class="number">36</span><span>(26-1) 베토벤이 (나폴레옹)에게 주기 위해 쓴 곡: 제( )교향곡 ( )? (※ 후기에 모차르트로 오기)</span></h4>
+      <details class="reveal">
+        <summary aria-label="36번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">제3교향곡 &#x27;영웅&#x27;(Eroica) — 나폴레옹이 황제가 되자 헌정 이름을 지움.</p>
+      </details>
+    </article>
+    <article class="question" id="q-37">
+      <h4><span class="number">37</span><span>(26-1) 3대 피아노 협주곡을 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="37번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">차이코프스키 피아노 협주곡 1번, 라흐마니노프 피아노 협주곡 2번, 베토벤 피아노 협주곡 5번 &#x27;황제&#x27;</p>
+      </details>
+    </article>
+    <article class="question" id="q-38">
+      <h4><span class="number">38</span><span>(26-1) 서양음악이 한국에서 알려지기 시작한 사건: ( ) 전파, ( ) 설립</span></h4>
+      <details class="reveal">
+        <summary aria-label="38번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">개신교의 찬송가 전파(1880년대 초), 양악대(군악대) 창설·설립(1901년)</p>
+      </details>
+    </article>
+    <article class="question" id="q-39">
+      <h4><span class="number">39</span><span>(26-1) 마주르카(Mazurka)란?</span></h4>
+      <details class="reveal">
+        <summary aria-label="39번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">폴란드 전통 3박자 민속춤곡(쇼팽이 피아노곡으로 예술화한 대표 장르).</p>
+      </details>
+    </article>
+    <article class="question" id="q-40">
+      <h4><span class="number">40</span><span>(25-1, 26-1) 빠르기말 빈칸(Grave – Lento – Presto 등 굵은 글씨 외 항목 포함)</span></h4>
+      <details class="reveal">
+        <summary aria-label="40번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Grave → Largo → Lento → Adagio → Andante → Andantino → Moderato → Allegretto → Allegro → Vivace → Presto</p>
+      </details>
+    </article>
+    <article class="question" id="q-41">
+      <h4><span class="number">41</span><span>(25-1) Tempo rubato의 뜻은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="41번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">음의 길이를 자유롭게</p>
+      </details>
+    </article>
+    <article class="question" id="q-42">
+      <h4><span class="number">42</span><span>(25-1) 직업 맞추기: 정명훈 / 서혜경 / 장한나 / 장영주 / 카라얀</span></h4>
+      <details class="reveal">
+        <summary aria-label="42번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">정명훈(지휘자), 서혜경(피아니스트), 장한나(첼리스트), 장영주(바이올리니스트), 카라얀(지휘자)</p>
+      </details>
+    </article>
+    <article class="question" id="q-43">
+      <h4><span class="number">43</span><span>(25-1, 25-2) 단답형: 카스트라토 / 카운터테너</span></h4>
+      <details class="reveal">
+        <summary aria-label="43번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">카스트라토(사춘기 전 거세한 남성 가수, 파리넬리) / 카운터테너(발성·호흡으로 두성 개발, 이동규·안드레아스 숄)</p>
+      </details>
+    </article>
+    <article class="question" id="q-44">
+      <h4><span class="number">44</span><span>(24-1) 오페라의 특징 및 구성요소를 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="44번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">구성: 가사·대사, 무대미술, 연기·연출, 발레, 음악(인성·악기). 특징: 노래로 함(죽어도 노래), 여주인공 프리마 돈나, 대부분 비극(결핵: 라 트라비아타·라 보엠), 희극 오페라 부파.</p>
+      </details>
+    </article>
+    <article class="question" id="q-45">
+      <h4><span class="number">45</span><span>(24-1) 베토벤 3대 작품</span></h4>
+      <details class="reveal">
+        <summary aria-label="45번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">교향곡 3번 &#x27;영웅&#x27;, 5번 &#x27;운명&#x27;, 9번 &#x27;합창&#x27; (참고: 피아노 소나타 〈비창〉〈월광〉,  ·       피아노 협주곡 〈황제〉)</p>
+      </details>
+    </article></section>
+    </section>
+    <section class="unit" id="review" aria-labelledby="review-title">
+      <h2 id="review-title">핵심·예상 문제 <small>62문제</small></h2>
+      <section class="block" id="review-1"><h3>1. 시험정보 분석 및 공부 전략 <span>8문제</span></h3><p class="group-label">시험 구성과 공부법</p>
+    <article class="question" id="review-1-1">
+      <h4><span class="number">1</span><span>후기에서 확인된 시험 구성과 부분점수 기준은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">2024년 1학기부터 2026년 1학기까지의 후기 기준으로 총 25~30문항 내외다. 듣기 5~6곡, 단답·빈칸 약 20~25문항, 서술형 2~3문항으로 정리되어 있다. 최근에는 객관식 없이 주관식 위주였으며 원자료에는 0.5점 단위 부분점수가 있었다고 적혀 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-2">
+      <h4><span class="number">2</span><span>정리본이 권하는 공부 순서와 반복 출제 영역은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">기출에 나온 용어·인명·이탈리아어 원어를 손으로 쓰고 관련 슬라이드 세부 항목까지 익힌다. 서술형 6대 주제, 인물·전공 5~6명 매칭, 빠르기말과 시대 순서, 작품번호 약자를 먼저 확보한다. 2026년 1학기에는 기존 기출 밖 문항이 약 5개 추가됐다고 정리되어 있어 추가 예상 포인트도 복습한다.</p>
+      </details>
+    </article><p class="group-label">2025~2026 신규 출제</p>
+    <article class="question" id="review-1-3">
+      <h4><span class="number">3</span><span>슈베르트 〈마왕〉의 원작자, 작곡 당시 나이, 등장인물과 줄거리는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">괴테의 시를 바탕으로 슈베르트가 18세에 작곡했다. 해설자, 아버지, 아들, 마왕이 나온다. 아버지가 밤에 열병을 앓는 아들을 안고 말을 달리지만 도착했을 때 아들은 죽어 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-4">
+      <h4><span class="number">4</span><span>베토벤 교향곡 3번과 9번의 부제와 관련 일화는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">3번 〈영웅〉은 나폴레옹에게 헌정하려 했다가 황제 즉위 소식에 이름을 지웠다는 일화가 있다. 9번 〈합창〉은 청력을 잃은 무렵의 작품으로 성악 도입과 유네스코 세계기록유산이 핵심 키워드다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-5">
+      <h4><span class="number">5</span><span>정리본에서 꼽은 3대 피아노 협주곡은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">차이코프스키 1번, 라흐마니노프 2번, 베토벤 5번 〈황제〉.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-6">
+      <h4><span class="number">6</span><span>한국에 서양음악이 알려지는 데 관련된 사건 두 가지는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="6번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">개신교 찬송가 전파와 양악대(군악대) 창설(1901년)이다. 정리본은 개신교 찬송가 전파를 1880년대 초로 정리하며 아펜젤러·언더우드, 최초 오선악보집 〈찬양가〉(1894년), 천주교 전래(1770년대)를 함께 언급한다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-7">
+      <h4><span class="number">7</span><span>쇼팽의 마주르카는 어떤 춤곡에서 왔나?</span></h4>
+      <details class="reveal">
+        <summary aria-label="7번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">폴란드 전통 3박자 민속춤곡이며, 쇼팽이 피아노곡으로 예술화했다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-1-8">
+      <h4><span class="number">8</span><span>Lento와 Tempo rubato의 뜻은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="8번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Lento는 아주 느리고 무겁게, Tempo rubato는 음의 길이를 자유롭게.</p>
+      </details>
+    </article></section><section class="block" id="review-2"><h3>2. 음악 기초 이론 <span>5문제</span></h3>
+    <article class="question" id="review-2-1">
+      <h4><span class="number">1</span><span>음악의 5요소와 음의 3요소는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">음악의 5요소는 소리, 박자(리듬), 가락(멜로디), 화성(화음), 작곡가·연주가의 생각이다. 음의 3요소는 음의 고저, 음의 세기, 음색이다. 음색은 배음과 진동체·발음체·진동 방법의 차이와 관련된다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-2-2">
+      <h4><span class="number">2</span><span>장조와 단조의 느낌 및 반음 위치는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">장조는 밝고 활기찬 느낌이며 장음계의 3–4음, 7–8음 사이가 반음이다. 단조는 쓸쓸하고 우울한 느낌이며 자연단음계의 2–3음, 5–6음 사이가 반음이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-2-3">
+      <h4><span class="number">3</span><span>BWV, HWV, Hob, K/KV, D는 누구의 작품번호인가?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">BWV 바흐, HWV 헨델, Hob 하이든, K/KV 모차르트, D 슈베르트.</p>
+      </details>
+    </article>
+    <article class="question" id="review-2-4">
+      <h4><span class="number">4</span><span>악곡 전체 빠르기말 11개를 느린 순서대로 뜻과 함께 떠올려 보세요.</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Grave 아주 느리고 장중 → Largo 아주 느리고 폭넓게 → Lento 아주 느리고 무겁게 → Adagio 아주 느리고 침착하게 → Andante 걷듯이 느리게 → Andantino 조금 느리게 → Moderato 보통 빠르게 → Allegretto 조금 빠르게 → Allegro 빠르고 명랑하게 → Vivace 빠르고 활발하게 → Presto 매우 빠르게.</p>
+      </details>
+    </article>
+    <article class="question" id="review-2-5">
+      <h4><span class="number">5</span><span>악곡 일부의 빠르기를 바꾸는 말과 되돌리는 말은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">rit.(리타르단도, 종지 시)와 rall.(랄렌탄도, 계속 진행할 때)은 점점 느리게, accel.(아첼레란도)은 점점 빠르게. A Tempo는 본디 빠르기로, Tempo Primo는 처음 빠르기로, Tempo rubato는 음의 길이를 자유롭게.</p>
+      </details>
+    </article></section><section class="block" id="review-3"><h3>3. 음악사 시대 구분 및 대표 작곡가 <span>5문제</span></h3>
+    <article class="question" id="review-3-1">
+      <h4><span class="number">1</span><span>중세부터 현대까지 시대 순서와 연대는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">강의 정리본 기준으로 중세(약 200~1450) → 르네상스(1450~1600) → 바로크(1600~1750) → 고전(1750~1827) → 낭만(1827~1900) → 현대.</p>
+      </details>
+    </article>
+    <article class="question" id="review-3-2">
+      <h4><span class="number">2</span><span>바로크 대표 작곡가와 바흐·헨델의 핵심 키워드는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">바흐, 헨델, 비발디, 파헬벨. 바흐는 음악의 아버지·라이프치히 교회음악가, 헨델은 음악의 어머니·영국 귀화·〈수상음악〉·〈메시아〉.</p>
+      </details>
+    </article>
+    <article class="question" id="review-3-3">
+      <h4><span class="number">3</span><span>고전시대 대표 작곡가를 활동 방식과 연결하면?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">하이든은 교향곡의 아버지이자 마지막 궁정음악가, 모차르트는 독립음악가, 베토벤은 악성·자유음악가.</p>
+      </details>
+    </article>
+    <article class="question" id="review-3-4">
+      <h4><span class="number">4</span><span>낭만시대 대표 작곡가와 음악 특징은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">슈베르트, 슈만, 멘델스존, 쇼팽, 차이코프스키, 러시아 5인조. 슈베르트는 가곡의 왕, 쇼팽은 피아노의 시인이다. 감정·주관성·표현의 자유를 중시했고 리트(Lied)가 확립됐다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-3-5">
+      <h4><span class="number">5</span><span>쇤베르크, 슈톡하우젠, 존 케이지의 핵심 키워드는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">쇤베르크는 무조음악과 12음기법, 슈톡하우젠은 전자음악과 Moment form, 존 케이지는 우연성·불확실성 음악과 〈4분 33초〉.</p>
+      </details>
+    </article></section><section class="block" id="review-4"><h3>4. 서술형 단골 6대 주제 <span>6문제</span></h3>
+    <article class="question" id="review-4-1">
+      <h4><span class="number">1</span><span>오르가눔의 정의와 발전 순서를 서술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">9~13세기의 초기 다성음악이다. 그레고리오 성가 가락에 하나 이상의 대선율(대성부)을 덧붙인다. 평행(병행) → 자유 → 다음적(멜리스마·장식적) 오르가눔으로 발전했다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-4-2">
+      <h4><span class="number">2</span><span>소나타와 소나타 형식을 설명하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">소나타는 Sonare(울리다)에서 유래한 3~4악장 기악곡이다. 소나타 형식은 고전시대부터 널리 쓰인 제시부–전개부–재현부 구조다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-4-3">
+      <h4><span class="number">3</span><span>오페라와 오라토리오의 구성과 대표 작품을 비교하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">오페라는 무대미술·연기·연출·발레·노래를 갖춘 종합무대예술이다. 〈피가로의 결혼〉, 〈라 트라비아타〉가 예다. 오라토리오는 무대장치와 연기 없이 성서 대본에 기초해 레치타티보·아리아·합창·관현악 반주로 이루어진다. 〈메시아〉, 〈천지창조〉가 예다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-4-4">
+      <h4><span class="number">4</span><span>그레고리안 찬트의 기원과 음악적 특징을 서술하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">정리본 기준 6세기 교황 그레고리우스와 연결되며 1,000년 이상 교회의 공식 전례음악이었다. 종교적 분위기와 가사 전달을 중시하는 라틴어 무반주 단선음악(monophony)이며 당시 악기 사용은 오르간 외에 제한됐다고 정리돼 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-4-5">
+      <h4><span class="number">5</span><span>카덴짜의 어원, 등장 위치와 역할은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">이탈리아어로 ‘종지’라는 뜻이다. 협주곡 악장 끝 무렵의 기교적 무반주 독주 부분으로 오페라 아리아 끝의 즉흥연주에서 유래했다고 정리되어 있다. 독주자의 기교와 상상력을 보여 준다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-4-6">
+      <h4><span class="number">6</span><span>시퀀스의 진행 방식과 많이 사용된 시대는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="6번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">같은 음형을 음정 관계를 유지한 채 다른 높이에서 반복하는 동형진행이다. 바로크 시대 바흐와 비발디의 음악 등에서 자주 쓰였다.</p>
+      </details>
+    </article></section><section class="block" id="review-5"><h3>5. 시대별 필수 단답·빈칸 <span>15문제</span></h3><p class="group-label">고대 · 중세 · 바로크</p>
+    <article class="question" id="review-5-1">
+      <h4><span class="number">1</span><span>에토스론이란 무엇이며 세 철학자는 음악을 어떻게 보았나?</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">음악이 인간의 성격에 강한 영향을 준다는 고대 그리스 음악론이다. 피타고라스는 영혼의 카타르시스, 플라톤은 선택적 사용, 아리스토텔레스는 모든 음악의 선택 가능성과 연결된다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-2">
+      <h4><span class="number">2</span><span>보에티우스는 음악을 어떻게 구분했나?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">로마 최후의 저술가·철학자로, 음악을 천체의 음악·인간의 음악·악기의 음악으로 구분했다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-3">
+      <h4><span class="number">3</span><span>성무일도는 어디에서 하루에 몇 번 거행됐나?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">수도원에서 매일 일정한 시간에 하루 8번 거행하는 의식으로, 철야기도가 기원이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-4">
+      <h4><span class="number">4</span><span>미사통상문과 미사고유문의 기준과 예는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">미사통상문은 가사가 고정된다(퀴리에, 글로리아, 크레도, 상투스, 아뉴스데이). 미사고유문은 절기에 따라 가사가 달라진다(입당송, 층계송, 알렐루야, 봉헌송, 영성체송).</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-5">
+      <h4><span class="number">5</span><span>통주저음의 외국어 명칭과 연주법은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Basso continuo(이탈리아어), Figured bass(영어), General bass(독일어 Generalbass). 바로크 시대 반주 기법으로 저음 음표와 그 밑 숫자를 보고 화음을 채워 연주한다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-6">
+      <h4><span class="number">6</span><span>토카타와 푸가의 어원과 특징은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="6번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">Toccata는 ‘손을 대다’라는 뜻으로 즉흥성이 강한 건반악곡이다. Fuga는 ‘도망치다’라는 뜻으로 대위법과 연결된다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-7">
+      <h4><span class="number">7</span><span>카스트라토와 카운터테너의 차이와 대표 인물은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="7번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">카스트라토는 사춘기 전에 거세한 남성 성악가로 파리넬리가 대표적이다. 카운터테너는 발성·호흡 훈련으로 두성을 활용하며 이동규, 안드레아스 숄이 대표적이다.</p>
+      </details>
+    </article><p class="group-label">고전 · 오페라 · 낭만 · 현대 · 한국</p>
+    <article class="question" id="review-5-8">
+      <h4><span class="number">8</span><span>베토벤 교향곡 3·5·6·9번의 부제와 작품번호, 대표 피아노곡은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="8번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">3번 〈영웅〉 Op.55, 5번 〈운명〉 Op.67, 6번 〈전원〉 Op.68, 9번 〈합창〉 Op.125. 대표 피아노곡으로 소나타 〈비창〉·〈월광〉, 협주곡 〈황제〉가 있다. 3번은 나폴레옹 헌정 취소, 9번은 성악 도입과 유네스코 세계기록유산을 기억한다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-9">
+      <h4><span class="number">9</span><span>오페라의 어원과 강의 정리본에서 대표 초기작으로 제시한 작품은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="9번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">라틴어 Opus에서 유래했으며 강의 정리본의 기출 답안은 몬테베르디의 〈오르페오〉(1607년)다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-10">
+      <h4><span class="number">10</span><span>오페라의 구성과 특징을 열거하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="10번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">가사·대사, 무대미술, 연기·연출, 발레, 음악(인성·악기)으로 구성한다. 노래로 극을 전개하고 여주인공을 프리마 돈나라고 한다. 정리본의 비극 예는 〈라 트라비아타〉·〈라 보엠〉이며 오페라 부파는 서민 일상을 다루는 희극이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-11">
+      <h4><span class="number">11</span><span>모차르트의 3대 오페라는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="11번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">〈피가로의 결혼〉, 〈돈 조반니〉, 〈마술피리〉.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-12">
+      <h4><span class="number">12</span><span>여성과 남성의 성역을 높은 순서대로 쓰시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="12번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">여성 소프라노 → 메조 소프라노 → 알토. 남성 테너 → 바리톤 → 베이스.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-13">
+      <h4><span class="number">13</span><span>슈베르트의 주요 연가곡 세 작품과 가곡 세 종류는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="13번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">슈베르트는 가곡의 왕으로, 약 600곡을 남기고 31세에 사망했다. 정리본의 3대 연가곡은 〈물방앗간 아가씨〉, 〈겨울 나그네〉, 〈백조의 노래〉. 유형은 유절가곡(같은 선율에 다른 가사), 통절가곡(가사에 따라 선율이 달라짐), 연가곡(공통 주제나 이야기를 잇는 여러 곡)이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-14">
+      <h4><span class="number">14</span><span>러시아 5인조를 열거하고 〈전람회의 그림〉의 작곡 배경을 설명하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="14번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">퀴, 보로딘, 발라키레프, 림스키코르사코프, 무소르그스키. 무소르그스키가 친구 하르트만의 유작전에서 영감을 얻어 작곡했고 10곡 사이에 프롬나드(산책)를 삽입했다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-5-15">
+      <h4><span class="number">15</span><span>쇤베르크, 프란츠 에케르트, 윤이상을 각각 핵심 단서와 연결하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="15번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">쇤베르크는 무조음악·12음기법, 독일 출신 에케르트는 1901년 군악대 창설·1902년 대한제국애국가, 윤이상은 경남 충무·서베를린예술대 교수·동베를린간첩단사건.</p>
+      </details>
+    </article></section><section class="block" id="review-6"><h3>6. 인물–직업(전공) 매칭 <span>4문제</span></h3>
+    <article class="question" id="review-6-1">
+      <h4><span class="number">1</span><span>카라얀, 정명훈, 바렌보임의 전공은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">헤르베르트 폰 카라얀과 정명훈은 지휘자, 다니엘 바렌보임은 지휘자이자 피아니스트다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-6-2">
+      <h4><span class="number">2</span><span>키신, 랑랑, 서혜경, 스필만의 전공은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">예프게니 키신, 랑랑, 서혜경, 블라디슬라프 스필만 모두 피아니스트다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-6-3">
+      <h4><span class="number">3</span><span>장영주, 장한나, 파블로 카잘스의 전공은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">장영주(사라장)는 바이올리니스트, 장한나와 파블로 카잘스는 첼리스트다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-6-4">
+      <h4><span class="number">4</span><span>조수미, 파바로티, 도밍고, 보스트리지, 크바스토프, 이동규, 숄, 폴 포츠의 성종은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">조수미는 콜로라투라 소프라노, 루치아노 파바로티는 리릭 테너, 플라시도 도밍고는 드라마틱 테너, 이안 보스트리지와 폴 포츠는 테너, 토마스 크바스토프는 바리톤, 이동규와 안드레아스 숄은 카운터테너다.</p>
+      </details>
+    </article></section><section class="block" id="review-7"><h3>7. 추가 출제 예상 포인트 <span>19문제</span></h3><p class="group-label">기초 이론 · 음악회 예절</p>
+    <article class="question" id="review-7-1">
+      <h4><span class="number">1</span><span>자연·화성·가락단음계의 반음 및 변화음을 비교하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="1번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">자연단음계는 2–3음 및 5–6음 사이가 반음이다. 화성단음계는 자연단음계의 제7음을 반음 올린다. 가락단음계는 상행 시 제6·7음을 반음 올리고 하행 시 자연단음계로 돌아온다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-2">
+      <h4><span class="number">2</span><span>기준음 라의 진동수, 가락음정·화성음정 및 3화음의 구성은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="2번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">진동수 단위는 Hz이며 라는 440 Hz를 기준으로 한다. 두 음을 따로 울리면 가락음정, 같이 울리면 화성음정이다. 3화음은 밑음에 3도·5도 위 음을 쌓는다. 피아노는 고정음정 악기다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-3">
+      <h4><span class="number">3</span><span>기악음악의 세 구분과 음악회 박수 시점은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="3번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">독주기악곡, 교향곡(오케스트라를 위한 소나타), 협주곡(오케스트라와 독주악기). 강의 기준으로 오페라는 아리아·중창·막 끝에, 독주곡과 교향곡은 악장 사이를 피하고 작품이 끝날 때 박수를 친다.</p>
+      </details>
+    </article><p class="group-label">중세 · 르네상스 · 바로크</p>
+    <article class="question" id="review-7-4">
+      <h4><span class="number">4</span><span>귀도 다 레초의 업적과 네우마·트로프스·세퀀티아의 뜻은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="4번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">11세기 이론가 귀도 다 레초는 《Micrologus》, 계명창과 4선보 정착으로 연결된다. Ut는 17세기 Do로 바뀌었다고 정리되어 있다. 9세기의 네우마는 성가기보법, 트로프스는 기존 성가에 가사·선율을 첨가하는 방식, 세퀀티아는 정리본 기준 전례에 다섯 곡이 남은 성가 유형(Dies irae, Stabat mater 등)이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-5">
+      <h4><span class="number">5</span><span>그레고리오 성가의 세 선율 양식은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="5번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">단음적(syllabic), 과음적(neumatic), 다음적(melismatic).</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-6">
+      <h4><span class="number">6</span><span>중세 세속음악가를 활동 지역별로 분류하시오.</span></h4>
+      <details class="reveal">
+        <summary aria-label="6번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">골리아드는 유랑 학생·성직자이며 《Carmina Burana》와 연결된다. 프랑스는 북부 트루베르·남부 트루바두르, 독일은 미네징거(12~14세기)·마이스터쟁어(15세기).</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-7">
+      <h4><span class="number">7</span><span>르네상스 음악의 배경과 모테트란?</span></h4>
+      <details class="reveal">
+        <summary aria-label="7번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">인간성 회복·인본주의, 구텐베르크 인쇄술(정리본 1456년) 및 정량기보법 보급이 핵심이다. 모테트(Motet)는 프랑스어 mot(말)에서 유래하며 오르가눔에서 발전한 무반주 종교합창곡으로 정리돼 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-8">
+      <h4><span class="number">8</span><span>바로크·칸토르·칸타타의 뜻과 오르간 구조, 관련 악기·춤곡은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="8번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">바로크는 포르투갈어 ‘찌그러진 진주’, 칸토르는 독일 교회 전임음악가(바흐 27년), 칸타타는 cantare(노래하다)에서 유래하며 바흐의 코랄칸타타가 대표 예다. 오르간은 파이프·건반·송풍·바람상자로 구성한다. 하프시코드는 쳄발로와 같은 악기이고, 미뉴엣은 보통 빠르기의 3박자 프랑스 귀족 춤곡이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-9">
+      <h4><span class="number">9</span><span>종교합창의 여섯 종류는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="9번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">모테트, 미사곡, 레퀴엠(진혼곡), 오라토리오, 칸타타, 수난곡.</p>
+      </details>
+    </article><p class="group-label">고전 · 오페라</p>
+    <article class="question" id="review-7-10">
+      <h4><span class="number">10</span><span>고전주의 양식의 특징과 교향곡의 어원은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="10번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">계몽사상, 명료함·단순함·절제·균형, 다성음악(Polyphony)에서 화성음악(Homophony)으로의 전환. Symphony는 그리스어 ‘동시에 울리는 음’과 연결되며 성악 서곡 Sinfonia에서 유래한 것으로 정리돼 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-11">
+      <h4><span class="number">11</span><span>현악 4중주, 피아노 3중주, 목관 5중주의 편성은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="11번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">현악 4중주 제1·2바이올린, 비올라, 첼로. 피아노 3중주 피아노, 바이올린, 첼로. 목관 5중주 플루트, 오보에, 클라리넷, 호른, 파곳.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-12">
+      <h4><span class="number">12</span><span>오페라의 콜로라투라·리릭·드라마틱 성종과 남성 배역을 연결해 보세요.</span></h4>
+      <details class="reveal">
+        <summary aria-label="12번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">콜로라투라(조수미)는 기교적, 리릭(파바로티)은 서정적, 드라마틱(도밍고)은 무겁고 격정적이다. 테너는 청년·왕자, 바리톤은 반대하는 아버지·오빠·연적, 베이스는 왕·수도사·현자와 연결된다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-13">
+      <h4><span class="number">13</span><span>〈투란도트〉의 수수께끼 세 답은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="13번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">희망(La Speranza) → 피(Il Sangue) → 투란도트(Turandot).</p>
+      </details>
+    </article><p class="group-label">낭만 · 현대 · 한국 서양음악사</p>
+    <article class="question" id="review-7-14">
+      <h4><span class="number">14</span><span>낭만주의의 시대적 배경과 절대음악·표제음악의 차이는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="14번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">정치적 억압 속에서 비더마이어·슈베르티아덴이 발달했다. 낭만주의는 고전주의를 계승·확장하며 감정·주관성·표현의 자유를 중시했다. 절대음악은 음 자체의 예술성을 강조하고 작품번호·조성으로 부르는 경우가 많다. 표제음악은 표제를 통해 대상을 묘사한다(〈사계〉, 〈한여름밤의 꿈〉).</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-15">
+      <h4><span class="number">15</span><span>슈만과 멘델스존의 작품 및 관련 일화는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="15번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">슈만은 〈시인의 사랑〉과 〈어린이 정경〉(13곡 중 7곡 〈트로이메라이〉). 멘델스존은 라이프치히 음악학교 설립과 연결되며 17세에 〈한여름밤의 꿈〉 서곡을 쓰고 17년 후 극음악 12곡을 완성했다고 정리돼 있다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-16">
+      <h4><span class="number">16</span><span>쇼팽의 녹턴, 〈빗방울 전주곡〉, 발라드 관련 키워드는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="16번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">녹턴은 밤 기도 노래, 〈빗방울 전주곡〉 Op.28-15는 조르주 상드와 마요르카섬 요양 중 작곡, 발라드는 중세 말기 이야기체 민요와 연결된다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-17">
+      <h4><span class="number">17</span><span>12음기법 음렬의 네 형태와 슈톡하우젠·존 케이지의 대표어는?</span></h4>
+      <details class="reveal">
+        <summary aria-label="17번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">쇤베르크의 음렬은 원형·전도형·역행형·역행전도형. 슈톡하우젠은 전자음악, Moment form, 〈헬리콥터 4중주〉, 6성부 〈Stimmung〉. 존 케이지는 우연성·불확정성 음악, 〈4분 33초〉.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-18">
+      <h4><span class="number">18</span><span>한국 양악 1세대와 2세대의 작곡가 및 특징은?</span></h4>
+      <details class="reveal">
+        <summary aria-label="18번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">1세대는 고전·낭만 어법을 수용하고 가곡을 주로 썼다. 홍난파(〈봉숭아〉), 박태준, 현제명, 김동진, 조두남이 언급되며 친일 행적도 지적된다. 2세대는 기존 어법에서 벗어나 현대화를 모색했으며 김순남, 윤이상, 나운영, 이상근이 대표적이다.</p>
+      </details>
+    </article>
+    <article class="question" id="review-7-19">
+      <h4><span class="number">19</span><span>안익태 〈한국환상곡〉의 네 부분은 어떤 흐름인가?</span></h4>
+      <details class="reveal">
+        <summary aria-label="19번 정답 보기 또는 숨기기"><span class="show">정답 보기</span><span class="hide">정답 숨기기</span><span class="chevron" aria-hidden="true"></span></summary>
+        <p class="answer">고조선·민요 → 일제하의 암울함 → 광복·애국가 합창 → 6·25 동란.</p>
+      </details>
+    </article></section>
+    </section>
+    <a class="back" href="#top">맨 위로 ↑</a>
+  </main>
+</div>
+</body>
+</html>
